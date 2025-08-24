@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>8os:jabber</title>
+    <link rel="icon" href="https://8os.space/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/badideas.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js" integrity="sha512-xi/RZRIF/S0hJ+yJJYuZ5yk6/8pCiRlEXZzoguSMl+vk2i3m6UjUO/WcZ11blRL/O+rnj94JRGwt/CHbc9+6EA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header rainbow-text">
+            8os jabber
+        </div>
+        <div class="main-content">
+            <div class="chat-area">
+                <div class="channel-header" id="channel_header">general</div>
+                <div class="messages" id="messages"></div>
+                <div class="typing-indicator" id="typing"></div>
+                <div class="message-input">
+                    <div class="input-area">
+                        <div style="position: relative;">
+                            <textarea class="message-textarea" id="message_input" placeholder="type your message here..."></textarea>
+                            <div class="emoji-picker" id="emoji_picker">
+                                <div class="emoji-grid" id="emoji_grid"></div>
+                            </div>
+                        </div>
+                        <div class="input-toolbar">
+                            <button class="toolbar-btn" id="emoji_btn"><img src="images/msn2.gif" width="12" height="12" oncontextmenu="return false;"> emojis</button>
+                            <button class="toolbar-btn" id="image_btn"><img src="images/img.png" width="12" height="12" oncontextmenu="return false;"> images</button>
+                            <input type="file" id="image_file" accept="image/*" style="display: none;">
+                            <span style="font-size: 10px; color: #666;">
+                                use :emoji_name: for custom emojis
+                            </span>
+                        </div>
+                    </div>
+                    <button class="send-button" id="send_btn" disabled>send</button>
+                </div>
+            </div>
+            <div class="sidebar">
+                <!-- User Info -->
+                <div class="sidebar-section user-info" id="user_info" style="display: none;">
+                    <h3>user account</h3>
+                    <div>
+                        <span class="username" id="username_display"></span>
+                        <span class="admin-badge" id="admin_badge" style="display: none;">ADMIN</span>
+                    </div>
+                    <div class="color-row">
+                        <label>name color:</label>
+                        <input type="color" id="color_picker" value="#ffffff">
+                    </div>
+                </div>
+                <!-- Channels -->
+                <div class="sidebar-section">
+                    <h3>channels</h3>
+                    <div class="channel-list" id="channel_list"></div>
+                    <div class="new-channel">
+                        <input type="text" id="new_channel_name" placeholder="new channel name" maxlength="20">
+                        <div class="radio-options">
+                            <label><input type="radio" name="channel_type" value="public" checked> public</label>
+                            <label><input type="radio" name="channel_type" value="private"> private</label>
+                        </div>
+                        <div style="display: flex; gap: 4px;">
+                            <button id="create_channel_btn">create</button>
+                            <button id="join_channel_btn">join</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Users -->
+                <div class="sidebar-section">
+                    <h3>online users (<span id="user_count">0</span>)</h3>
+                    <div class="user-list" id="user_list"></div>
+                </div>
+                <!-- Admin Panel -->
+                <div class="sidebar-section admin-panel" id="admin_panel" style="display: none;">
+                    <h3>admin controls</h3>
+                    <!-- Code execution -->
+                    <div class="admin-controls">
+                        <select class="admin-select" id="execution_scope">
+                            <option value="channel">this channel</option>
+                            <option value="site">entire site</option>
+                        </select>
+                        <button class="admin-button" id="execute_btn">run code</button>
+                    </div>
+                    <textarea class="admin-textarea" id="admin_code" placeholder="// javascript code here&#10;// example: document.body.style.background = 'red'"></textarea>
+                    <!-- User management -->
+                    <div class="admin-user-controls">
+                        <h4 style="font-size: 11px; margin-bottom: 4px;">user management</h4>
+                        <input type="text" id="admin_target_user" placeholder="username">
+                        <div class="admin-controls-grid">
+                            <button class="admin-button" id="ban_user_btn">ban user</button>
+                            <button class="admin-button" id="mute_user_btn">mute user</button>
+                            <button class="admin-button" id="clear_chat_btn">clear chat</button>
+                            <button class="admin-button" id="kick_user_btn">kick user</button>
+                        </div>
+                        <input type="number" id="mute_duration" placeholder="mute minutes" min="1" max="1440" value="10">
+                    </div>
+                    <!-- Emoji upload -->
+                    <div class="file-upload-section">
+                        <label style="font-size: 11px; display: block; margin-bottom: 4px;">upload custom emoji:</label>
+                        <input type="file" id="emoji_file" accept=".png,.gif">
+                        <input type="text" id="emoji_name" placeholder="emoji name" style="margin-top: 4px;">
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <button id="settings_btn" class="settings-button">⚙️ settings</button>
+                    <button id="logout_btn" class="settings-button">👋 logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth_modal" class="modal">
+        <div class="modal-content">
+            <h2 id="auth_title">login to chat</h2>
+            <input type="text" id="auth_username" placeholder="username">
+            <input type="password" id="auth_password" placeholder="password">
+            <input type="text" id="admin_key" placeholder="admin key (optional)" style="display: none;">
+            <button id="auth_submit">login</button>
+            <div class="auth-toggle">
+                <a id="auth_toggle">need an account? click here to sign up</a>
+            </div>
+        </div>
+    </div>
+    <div id="toasts"></div>
+
+    <!-- Settings Modal -->
+<div id="settings_modal" class="modal">
+    <div class="modal-content">
+        <h2>settings</h2>
+        <label>
+            <input type="checkbox" id="sound_toggle">
+            enable sound effects
+        </label>
+        <br>
+        <h2>display name settings</h2>
+        <div class="setting-group">
+            <div class="display-type-selector">
+                <label>
+                    <input type="radio" name="display_type" value="text" checked>
+                    Text
+                </label>
+                <label>
+                    <input type="radio" name="display_type" value="image">
+                    88x31 Image
+                </label>
+            </div>
+            
+            <div id="text_display_settings">
+                <input type="text" id="display_name" maxlength="32">
+                <button id="update_display_name">update</button>
+            </div>
+            
+            <div id="image_display_settings" style="display:none">
+    <div class="display-image-upload">
+        <input type="file" id="display_image" accept="image/png,image/gif,image/jpeg">
+        <img id="display_image_preview" style="display:none; width: 88px; height: 31px;" alt="Preview">
+        <p class="help-text">Image must be 88x31 pixels</p>
+        <button id="update_display_image">Upload Badge</button>
+    </div>
+</div>
+        </div>
+        <button id="settings_close">close</button>
+    </div>
+</div>
+
+    <!-- External Dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/twemoji.min.js"></script>
+    
+   <!-- Core Modules -->
+    <script type="module" src="js/utils.js"></script>
+    <script type="module" src="js/config.js"></script>
+    <script type="module" src="js/state.js"></script>
+    <script type="module" src="js/dom.js"></script>
+    
+    <!-- Feature Modules -->
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/websocket.js"></script>
+    <script type="module" src="js/messages.js"></script>
+    <script type="module" src="js/channels.js"></script>
+    <script type="module" src="js/emojis.js"></script>
+    <script type="module" src="js/admin.js"></script>
+    <script type="module" src="js/uploads.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/settings.js"></script>
+    
+    <!-- Main Application -->
+    <script type="module" src="js/app.js"></script>
+    
+</body>
+</html>

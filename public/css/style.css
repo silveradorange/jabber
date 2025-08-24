@@ -1,0 +1,718 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu+Mono&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body { 
+      font-family: 'Ubuntu Mono', monospace; 
+      background: #000; 
+      color: #fff; 
+      line-height: 1.4;
+    }
+    
+    a { color: #00f; text-decoration: underline; }
+    a:visited { color: #551a8b; }
+    
+    .container { 
+      max-width: 1200px; 
+      margin: 0 auto; 
+      border: 1px solid #444; 
+      background: #111;
+    }
+    
+    .header { 
+      background: #222; 
+      padding: 10px 15px; 
+      border-bottom: 1px solid #444; 
+      font-size: 18px; 
+      font-weight: bold;
+    }
+    
+    .main-content { 
+      display: flex; 
+      height: calc(100vh - 60px); 
+      min-height: 600px;
+    }
+    
+    .sidebar { 
+      width: 300px; 
+      background: #1a1a1a; 
+      border-right: 1px solid #444; 
+      overflow-y: auto;
+    }
+    
+    .sidebar-section { 
+      border-bottom: 1px solid #333; 
+      padding: 12px 15px;
+    }
+    
+    .sidebar-section h3 { 
+      font-size: 14px; 
+      margin-bottom: 8px; 
+      text-transform: uppercase; 
+      color: #ccc;
+    }
+    
+    .user-info { background: #222; }
+    .user-info .username { font-weight: bold; color: #fff; }
+    .admin-badge { 
+      background: #006600; 
+      color: #fff; 
+      padding: 1px 4px; 
+      font-size: 10px; 
+      margin-left: 6px;
+    }
+    
+    .color-row { 
+      margin-top: 8px; 
+      display: flex; 
+      align-items: center; 
+      gap: 8px;
+    }
+    .color-row label { font-size: 12px; }
+    .color-row input[type="color"] { 
+      width: 30px; 
+      height: 20px; 
+      border: 1px solid #666; 
+      cursor: pointer;
+    }
+    
+    .channel-list { max-height: 200px; overflow-y: auto; }
+    .channel-item { 
+      padding: 6px 8px; 
+      cursor: pointer; 
+      border-left: 3px solid transparent;
+      font-size: 13px;
+      margin-bottom: 2px;
+      transition: all 0.2s;
+    }
+    .channel-item:hover { background: #333; }
+    .channel-item.active { 
+      background: #333; 
+      border-left-color: #00f; 
+      font-weight: bold;
+    }
+    .channel-name { margin-bottom: 2px; }
+    .channel-meta { color: #888; font-size: 11px; }
+    
+    .new-channel { margin-top: 10px; }
+    .new-channel input { 
+      width: 100%; 
+      padding: 4px; 
+      background: #000; 
+      border: 1px solid #666; 
+      color: #fff; 
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .radio-options { 
+      margin: 6px 0; 
+      font-size: 11px; 
+      display: flex; 
+      gap: 12px;
+    }
+    .new-channel button { 
+      background: #333; 
+      color: #fff; 
+      border: 1px solid #666; 
+      padding: 4px 8px; 
+      cursor: pointer; 
+      font-size: 11px;
+      width: 48%;
+      margin-right: 2%;
+    }
+    .new-channel button:last-child { margin-right: 0; }
+    .new-channel button:hover { background: #444; }
+    
+    .user-list { max-height: 150px; overflow-y: auto; }
+    .user-item { 
+      font-size: 12px; 
+      padding: 2px 8px; 
+      display: flex; 
+      align-items: center; 
+      gap: 4px;
+    }
+    
+    .admin-panel { 
+      background: #002200; 
+      border: 1px solid #004400; 
+      max-height: 300px; 
+      overflow-y: auto;
+    }
+    
+    .admin-controls { 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 8px; 
+      margin-bottom: 10px;
+    }
+    
+    .admin-textarea { 
+      width: 100%; 
+      height: 80px; 
+      background: #000; 
+      color: #0f0; 
+      border: 1px solid #444; 
+      padding: 6px; 
+      font-family: 'Courier New', monospace; 
+      font-size: 11px; 
+      resize: vertical;
+    }
+    
+    .admin-select, .admin-button { 
+      background: #333; 
+      color: #fff; 
+      border: 1px solid #666; 
+      padding: 4px; 
+      font-size: 11px; 
+      cursor: pointer;
+    }
+    .admin-button:hover { background: #444; }
+    
+    .file-upload-section { 
+      margin-top: 8px; 
+      padding-top: 8px; 
+      border-top: 1px solid #444;
+    }
+    .file-upload-section input[type="file"] { 
+      width: 100%; 
+      background: #000; 
+      color: #fff; 
+      border: 1px solid #666; 
+      padding: 2px; 
+      font-size: 10px;
+    }
+    
+    .chat-area { 
+      flex: 1; 
+      display: flex; 
+      flex-direction: column; 
+      background: #000;
+      max-width: 750px;
+    }
+    
+    .channel-header { 
+      background: #222; 
+      padding: 8px 15px; 
+      border-bottom: 1px solid #444; 
+      font-weight: bold; 
+      font-size: 16px;
+    }
+    
+    .messages { 
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 10px 15px; 
+      background: #000;
+    }
+    
+    .message { 
+      margin-bottom: 12px; 
+      font-size: 13px;
+    }
+    .message.system { color: #888; font-style: italic; }
+    .message.error { color: #f44; }
+    .message.admin-code { 
+      background: #001100; 
+      border: 1px solid #003300; 
+      padding: 8px; 
+      margin: 8px 0;
+    }
+    
+    .message-meta { 
+      font-size: 11px; 
+      color: #888; 
+      margin-bottom: 2px;
+    }
+    .message-author { font-weight: bold; }
+    .message-time { margin-left: 6px; }
+    
+    .message-content { 
+      word-wrap: break-word; 
+      white-space: pre-wrap;
+    }
+    
+    .message img.emoji { 
+      width: 20px; 
+      height: 20px; 
+      vertical-align: middle; 
+      margin: 0 1px;
+      cursor: pointer;
+    }
+    
+    .message img.uploaded { 
+      max-width: 300px; 
+      max-height: 200px; 
+      border: 1px solid #444; 
+      margin: 4px 0; 
+      display: block;
+    }
+    
+    .typing-indicator { 
+      padding: 4px 15px; 
+      font-size: 11px; 
+      color: #888; 
+      font-style: italic; 
+      min-height: 18px;
+    }
+    
+    .message-input { 
+      border-top: 1px solid #444; 
+      background: #111; 
+      padding: 10px 15px; 
+      display: flex; 
+      gap: 8px; 
+      align-items: flex-end;
+    }
+    
+    .input-area { 
+      flex: 1; 
+      display: flex; 
+      flex-direction: column; 
+      gap: 6px;
+    }
+    
+    .input-toolbar { 
+      display: flex; 
+      gap: 6px; 
+      align-items: center;
+    }
+    
+    .toolbar-btn { 
+      background: #333; 
+      color: #fff; 
+      border: 1px solid #666; 
+      padding: 3px 6px; 
+      font-size: 10px; 
+      cursor: pointer; 
+      text-decoration: none;
+    }
+    .toolbar-btn:hover { background: #444; }
+    
+    .message-textarea { 
+      width: 100%; 
+      min-height: 40px; 
+      max-height: 120px; 
+      resize: vertical; 
+      background: #000; 
+      color: #fff; 
+      border: 1px solid #666; 
+      padding: 6px; 
+      font-family: inherit; 
+      font-size: 13px;
+    }
+    
+    .send-button { 
+      background: #333; 
+      color: #fff; 
+      border: 1px solid #666; 
+      padding: 8px 12px; 
+      cursor: pointer; 
+      font-size: 12px; 
+      white-space: nowrap;
+    }
+    .send-button:hover { background: #444; }
+    .send-button:disabled { opacity: 0.5; cursor: not-allowed; }
+    
+    /* Modal styles */
+    .modal { 
+      display: none; 
+      position: fixed; 
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%; 
+      background: rgba(0,0,0,0.8); 
+      z-index: 1000;
+    }
+    .modal.active { display: flex; align-items: center; justify-content: center; }
+    
+    .modal-content { 
+      background: #111; 
+      border: 2px solid #444; 
+      padding: 20px; 
+      width: 90%; 
+      max-width: 400px;
+    }
+    
+    .modal h2 { 
+      margin-bottom: 15px; 
+      font-size: 18px; 
+      text-align: center;
+    }
+    
+    .modal input { 
+      width: 100%; 
+      padding: 8px; 
+      margin: 6px 0; 
+      background: #000; 
+      color: #fff; 
+      border: 1px solid #666; 
+      font-size: 13px;
+    }
+    
+    .modal button { 
+      width: 100%; 
+      padding: 10px; 
+      margin: 8px 0; 
+      background: #333; 
+      color: #fff; 
+      border: 1px solid #666; 
+      cursor: pointer; 
+      font-size: 13px;
+    }
+    .modal button:hover { background: #444; }
+    
+    .auth-toggle { 
+      text-align: center; 
+      margin-top: 10px; 
+      font-size: 12px;
+    }
+    .auth-toggle a { cursor: pointer; }
+    
+    /* Emoji picker */
+    .emoji-picker { 
+      position: absolute; 
+      bottom: 100%; 
+      left: 0; 
+      background: #222; 
+      border: 1px solid #444; 
+      padding: 8px; 
+      display: none; 
+      max-width: 300px; 
+      max-height: 200px; 
+      overflow-y: auto; 
+      z-index: 100;
+    }
+    .emoji-picker.active { display: block; }
+    
+    .emoji-grid { 
+      display: grid; 
+      grid-template-columns: repeat(8, 1fr); 
+      gap: 4px;
+    }
+    
+    .emoji-btn { 
+      width: 48px; 
+      height: 48px; 
+      border: none; 
+      background: transparent; 
+      cursor: pointer; 
+      font-size: 16px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+    }
+    .emoji-btn:hover { background: #444; }
+    
+    .emoji-btn img { 
+      width: 46px; 
+      height: 46px;
+    }
+    
+    /* Toast notifications */
+    .toast { 
+      position: fixed; 
+      top: 20px; 
+      right: 20px; 
+      background: #333; 
+      color: #fff; 
+      border: 1px solid #666; 
+      padding: 8px 12px; 
+      font-size: 12px; 
+      z-index: 999;
+    }
+    .toast.error { background: #440000; border-color: #880000; }
+    .toast.success { background: #004400; border-color: #008800; }
+    
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+      .sidebar { width: 250px; }
+    }
+    @media (max-width: 600px) {
+      .main-content { flex-direction: column; }
+      .sidebar { width: 100%; height: 200px; }
+      .chat-area { height: calc(100vh - 260px); }
+    }
+
+    .message-actions {
+      display: none;
+      position: absolute;
+      right: 5px;
+      top: 2px;
+      background: #333;
+      border: 1px solid #666;
+      padding: 2px;
+      gap: 2px;
+    }
+    
+    .message:hover .message-actions {
+      display: flex;
+    }
+    
+    .message {
+      position: relative;
+    }
+    
+    .action-btn {
+      background: #444;
+      color: #fff;
+      border: none;
+      padding: 2px 4px;
+      font-size: 10px;
+      cursor: pointer;
+      margin: 0 1px;
+    }
+    .action-btn:hover { background: #555; }
+    
+    .message.edited .message-content::after {
+      content: " (edited)";
+      color: #888;
+      font-size: 10px;
+      font-style: italic;
+    }
+    
+    /* Enhanced admin panel */
+    .admin-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    
+    .admin-user-controls {
+      margin-bottom: 8px;
+      padding: 8px;
+      background: #001a00;
+      border: 1px solid #004400;
+    }
+    
+    .admin-user-controls input {
+      width: 100%;
+      margin: 2px 0;
+      padding: 3px;
+      background: #000;
+      color: #fff;
+      border: 1px solid #666;
+      font-size: 11px;
+    }
+    
+    /* Image upload preview */
+    .image-preview {
+      max-width: 100px;
+      max-height: 100px;
+      margin: 5px 0;
+      border: 1px solid #666;
+    }
+
+    .rainbow-text, rainbow {
+      background: linear-gradient(90deg,rgb(47,0,255) 0%,rgb(0,255,179) 10%,rgb(102,222,33) 20%,rgba(79,220,74,1) 30%,rgba(63,218,216,1) 40%,rgba(47,201,226,1) 50%,rgba(28,127,238,1) 60%,rgba(95,21,242,1) 70%,rgb(142,12,248) 80%,rgb(60,7,251) 90%,rgb(47,0,255) 100%);
+      background-size:200% auto;
+      background-clip:text;
+      -webkit-background-clip:text;
+      color:transparent;
+      -webkit-text-fill-color:transparent;
+      animation:epicText 4s linear infinite;
+    }
+
+    a {
+        color: white;
+    }
+    @keyframes epicText{100%{background-position:200% center;}}
+
+    .message.grouped {
+    margin-bottom: 2px; /* Much smaller gap for grouped messages */
+    margin-top: 0;
+}
+
+/* Normal messages keep the original spacing */
+.message:not(.grouped) {
+    margin-bottom: 12px; /* Original spacing */
+    margin-top: 8px;
+}
+
+/* Grouped messages get a subtle left margin to align with the content above */
+.message.grouped .message-content {
+    margin-left: 0;
+    padding-left: 0;
+}
+
+/* Hover effects work on grouped messages too */
+.message.grouped:hover {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 4px;
+    margin-left: -8px;
+    margin-right: -8px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+/* Action buttons positioning for grouped messages */
+.message.grouped .message-actions {
+    top: 2px; /* Adjust position since there's no meta section */
+}
+
+/* Optional: Add a subtle line on the left for grouped messages to show they belong together */
+.message.grouped {
+    position: relative;
+}
+
+.message.grouped::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 1px;
+}
+
+/* Make the first message in a group not have the line */
+.message:not(.grouped) + .message.grouped::before {
+    display: none;
+}
+
+/* Ensure system messages break grouping visually */
+.message.system,
+.message.error {
+    margin-top: 16px;
+    margin-bottom: 16px;
+}
+
+.emoji-squish {
+  animation: emojiSquish 0.15s;
+}
+
+@keyframes emojiSquish {
+  0% { transform: scale(1,1); }
+  50% { transform: scale(1.2,0.7); }
+  100% { transform: scale(1,1); }
+}
+
+.display-image {
+    width: 88px;
+    height: 31px;
+    vertical-align: middle;
+    image-rendering: pixelated;
+    border: none;
+     margin-right: 4px;
+}
+
+.display-type-selector {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+#image_display_settings .help-text {
+    font-size: 0.8em;
+    color: #666;
+    margin: 0.5rem 0;
+}
+
+.message-author {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.display-image-upload {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: start;
+}
+
+#display_image_preview {
+    border: 1px solid #333;
+    background: #222;
+    image-rendering: pixelated;
+}
+
+.help-text {
+    font-size: 0.8em;
+    color: #666;
+    margin: 0;
+}
+
+.uploaded-image-container {
+    margin: 8px 0;
+    border-radius: 8px;
+    overflow: hidden;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.uploaded-image {
+    max-width: 100%;
+    max-height: 300px;
+    display: block;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.uploaded-image:hover {
+    opacity: 0.9;
+}
+
+/* Image modal styles */
+.image-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    cursor: pointer;
+}
+
+.image-modal img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+/* Drag and drop indication */
+.messages-area.drag-over {
+    background: rgba(74, 144, 226, 0.1);
+    border: 2px dashed #4a90e2;
+}
+
+/* Loading state for images */
+.uploaded-image[src=""] {
+    background: #333;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.uploaded-image[src=""]:before {
+    content: "Loading...";
+    color: #999;
+}
+
+/* Image upload button styling */
+.image-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.image-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.image-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: #ccc;
+}
